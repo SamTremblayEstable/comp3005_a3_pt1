@@ -1,4 +1,4 @@
-public class DeleteStudentCommand {
+public class DeleteStudentCommand extends Command{
 
 
     private final int studentId;

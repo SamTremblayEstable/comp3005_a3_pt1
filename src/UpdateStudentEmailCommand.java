@@ -1,7 +1,7 @@
 /**
  * clas encapsulating update student email args
  */
-public class UpdateStudentEmailCommand {
+public class UpdateStudentEmailCommand extends Command {
     private final int studentId;
     private final String email;
 

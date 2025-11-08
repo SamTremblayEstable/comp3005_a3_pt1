@@ -1,4 +1,4 @@
-public class AddStudentCommand {
+public class AddStudentCommand extends Command {
 
     private final String lastName;
     private final String firstName;

@@ -1,3 +1,3 @@
-public class GetAllStudentsCommand {
+public class GetAllStudentsCommand extends Command{
     public GetAllStudentsCommand(){}
 }

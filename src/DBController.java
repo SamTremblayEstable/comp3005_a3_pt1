@@ -53,8 +53,8 @@ public class DBController {
             int i = pstmt.executeUpdate();
             System.out.println(i + " rows inserted");
         }catch (Exception e){
-            System.err.println("Error executing addStudent");
-            throw new RuntimeException(e);
+            System.err.println("Error adding Student: " + e.getMessage());
+            return false;
         }
 
         return true;
@@ -81,8 +81,8 @@ public class DBController {
                 );
             }
         }catch (Exception e){
-            System.err.println("Error executing addStudent");
-            throw new RuntimeException(e);
+            System.err.println("Error getting all students " + e.getMessage());
+            return false;
         }
 
         return true;
@@ -100,8 +100,8 @@ public class DBController {
             int i = pstmt.executeUpdate();
             System.out.println(i + " rows deleted");
         }catch (Exception e){
-            System.err.println("Error executing addStudent");
-            throw new RuntimeException(e);
+            System.err.println("Error deleting Student " + e.getMessage());
+            return false;
         }
 
         return true;
@@ -120,8 +120,8 @@ public class DBController {
             int i = pstmt.executeUpdate();
             System.out.println(i + " rows updated");
         }catch (Exception e){
-            System.err.println("Error executing updateEmail");
-            throw new RuntimeException(e);
+            System.err.println("Error updating student's Email: " + e.getMessage());
+            return false;
         }
 
         return true;

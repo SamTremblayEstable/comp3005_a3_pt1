@@ -1,6 +1,7 @@
 import org.junit.jupiter.api.Test;
 
 import java.io.ByteArrayInputStream;
+import java.sql.Date;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -8,7 +9,7 @@ class CommandParserTest {
     private static final String email = "john.doe@example.com" ;
     private static final String firstName = "John";
     private static final String lastName = "Doe";
-    private static final String enrollmentDate = "2023-09-01";
+    private static final Date enrollmentDate = Date.valueOf("2023-09-01");
     private static final int studentId = 1;
     private CommandParser p;
 

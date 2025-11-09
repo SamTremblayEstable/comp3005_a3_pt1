@@ -12,7 +12,8 @@ public class CommandParser {
         AS, //add student
         GAS, //get all students
         USE, //update student email
-        DS //delete student
+        DS, //delete student
+        QUIT //exit REPL
     };
     private Scanner scanner;
 
@@ -26,8 +27,8 @@ public class CommandParser {
         String[] args = {};
         boolean isValid = false;
         while (!isValid){
+            System.out.println("\nEnter a command: ");
             line = scanner.nextLine();
-            System.out.println("line: " + line);
             args = line.split("\\s");
             if (!(isValid = commandIsValid(args))){
                 printHelp();
@@ -38,7 +39,6 @@ public class CommandParser {
 
     private Command parseCommand(String[] args){
         Keywords commandType = Keywords.valueOf(args[0].strip().toUpperCase());
-        System.out.println("commandType: " + commandType);
         switch (commandType){
             case Keywords.AS:
                 return makeAS(args);
@@ -52,13 +52,16 @@ public class CommandParser {
             case Keywords.USE:
                 return makeUSE(args);
 
+            case Keywords.QUIT:
+                return new QuitCommand();
+
             default:
                 throw new IllegalArgumentException("invalid command type");
         }
     }
 
     private AddStudentCommand makeAS(String[] args){
-        return new AddStudentCommand(args[1],args[2], args[3], args[4]);
+        return new AddStudentCommand(args[1],args[2], args[3], Date.valueOf(args[4]));
     }
 
     private DeleteStudentCommand makeDS(String[] args){
@@ -93,12 +96,15 @@ public class CommandParser {
             case Keywords.USE:
                 return isValidUSE(args);
 
+            case Keywords.QUIT:
+                return isValidQUIT(args);
+
             default:
                 return false;
         }
         }
 
-    private void printHelp(){
+    public void printHelp(){
         System.out.println("use");
         System.out.println("\t<commandType> <commandArgs>");
         System.out.println("\nwhere <commandType> is one of:");
@@ -106,9 +112,10 @@ public class CommandParser {
         System.out.println("\t 'gas' ----------------- display all students");
         System.out.println("\t 'use' ----------------- update student email");
         System.out.println("\t 'ds'  ----------------- delete a student");
+        System.out.println("\t 'quit'  ----------------- quit the program");
         System.out.println("\nAnd where <commandArgs> is one of:");
         System.out.println("\t for 'as':  <first name> <last name> <email> <enrollment date in format yyyy-[m]m-[d]d>");
-        System.out.println("\t for 'gas':  ");
+        System.out.println("\t for 'gas' or 'quit':  ");
         System.out.println("\t for 'use': <student id> <new email>");
         System.out.println("\t for 'ds':  <student id");
     }
@@ -126,6 +133,14 @@ public class CommandParser {
         }
         return true;
     }
+
+    private boolean isValidQUIT(String[] args){
+        if (args.length != 1){
+            return false;
+        }
+        return true;
+    }
+
 
     private boolean isValidUSE(String[] args){
         if (args.length != 3){

@@ -1,11 +1,13 @@
+import java.sql.Date;
+
 public class AddStudentCommand extends Command {
 
     private final String lastName;
     private final String firstName;
     private final String email;
-    private final String enrollmentDate;
+    private final Date enrollmentDate;
 
-    public AddStudentCommand(String f, String l, String e, String enrollmentDate){
+    public AddStudentCommand(String f, String l, String e, Date enrollmentDate){
         firstName = f;
         lastName = l;
         email = e;
@@ -24,7 +26,7 @@ public class AddStudentCommand extends Command {
             return email;
         }
 
-        public String getEnrollmentDate() {
+        public Date getEnrollmentDate() {
             return enrollmentDate;
         }
 

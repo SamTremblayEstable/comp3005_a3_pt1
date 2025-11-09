@@ -5,7 +5,7 @@ public class AddStudentCommand extends Command {
     private final String email;
     private final String enrollmentDate;
 
-    public AddStudentCommand(String l, String f, String e, String enrollmentDate){
+    public AddStudentCommand(String f, String l, String e, String enrollmentDate){
         firstName = f;
         lastName = l;
         email = e;

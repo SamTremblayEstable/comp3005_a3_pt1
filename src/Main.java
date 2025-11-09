@@ -4,6 +4,7 @@ public class Main {
         CommandParser p = new CommandParser();
         Command com = new GetAllStudentsCommand();
         p.printHelp();
+        //REPL
         while(true){
             com = p.getCommand();
             if(com instanceof QuitCommand){

@@ -1,3 +1,6 @@
+/**
+ * class encapsulating the data needed to remove a student from the table
+ */
 public class DeleteStudentCommand extends Command{
 
 

@@ -1,5 +1,8 @@
 import java.sql.Date;
 
+/**
+ * This class encapsulates the data needed to add a student to the db
+ */
 public class AddStudentCommand extends Command {
 
     private final String lastName;

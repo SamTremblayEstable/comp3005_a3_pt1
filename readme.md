@@ -50,7 +50,10 @@ openjdk 23.0.1 2024-10-15
 OpenJDK Runtime Environment (build 23.0.1+11-39)  
 OpenJDK 64-Bit Server VM (build 23.0.1+11-39, mixed mode, sharing)
 ```
-The connection to postgres requires the postgresql jdbc driver, which can be found [here](https://jdbc.postgresql.org/download/)
-Make sure the driver is on your classpath when compiling and running the app.
+The connection to postgres requires the postgresql jdbc drive.
+It should be included in the provided ```comp3005a3-pt1.jar```, but if you have to recompile from source, you can find it  [here](https://jdbc.postgresql.org/download/).
+ 
+If you are getting ```ClassNotFoundException``` for ```org.postgresql.Driver```
+Make sure you install the driver's jar, and that it is on your classpath when compiling and running the app.
 
 
